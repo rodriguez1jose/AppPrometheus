@@ -12,7 +12,7 @@ def _hex_to_rgb(hex_color: str) -> str:
     return f"{int(h[0:2], 16)}, {int(h[2:4], 16)}, {int(h[4:6], 16)}"
 
 
-def _imaging_card(icon: str, title: str, subtitle: str, description: str, color: str, href: str):
+def _imaging_card(icon: str, title: str, subtitle: str, description: str, color: str, href: str, card_id: str | None = None):
     """Componente reutilizable para cada tarjeta de modalidad en el hub."""
     return dcc.Link(
         html.Div(
@@ -64,6 +64,7 @@ def _imaging_card(icon: str, title: str, subtitle: str, description: str, color:
                 ),
             ],
             className="home-card",
+            id=card_id,
             style={
                 "background": "linear-gradient(145deg, #1e293b 0%, #0f172a 100%)",
                 "border": f"1px solid {THEME['card_border']}",
@@ -152,6 +153,7 @@ def imaging_hub_layout():
                         },
                     ),
                 ],
+                id="imaging-hub-header",
                 style={
                     "background": "linear-gradient(135deg, rgba(168,85,247,0.15) 0%, rgba(56,189,248,0.08) 100%)",
                     "borderRadius": "16px",
@@ -161,7 +163,7 @@ def imaging_hub_layout():
                 },
             ),
 
-            # Grid de 3 tarjetas
+            # Grid de tarjetas de modalidades
             html.Div(
                 [
                     _imaging_card(
@@ -171,6 +173,7 @@ def imaging_hub_layout():
                         description="Atenuación de rayos X, escala Hounsfield, transformadas y ventanas de visualización.",
                         color=THEME["accent_cyan"],
                         href="/imaging/ct",
+                        card_id="imaging-card-ct",
                     ),
                     _imaging_card(
                         icon="fa-solid fa-magnet",
@@ -179,6 +182,7 @@ def imaging_hub_layout():
                         description="Relajación T1/T2, espacio k, secuencias y contraste tisular.",
                         color=THEME["accent_purple"],
                         href="/imaging/mri",
+                        card_id="imaging-card-mri",
                     ),
                     _imaging_card(
                         icon="fa-solid fa-bone",
@@ -187,6 +191,7 @@ def imaging_hub_layout():
                         description="Proyección de rayos X, interacción con la materia, densidades y análisis radiográfico.",
                         color=THEME["accent_amber"],
                         href="/imaging/rx",
+                        card_id="imaging-card-rx",
                     ),
                     _imaging_card(
                         icon="fa-solid fa-user-doctor",
@@ -195,6 +200,7 @@ def imaging_hub_layout():
                         description="Diagnóstico basado en problemas: selecciona secuencias y descubre patologías en fantomas reales.",
                         color="#10b981",
                         href="/imaging/casos",
+                        card_id="imaging-card-casos",
                     ),
                 ],
                 style={

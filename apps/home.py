@@ -19,6 +19,7 @@ def home_layout():
                             "Panel Docente",
                         ],
                         href="/docente",
+                        id="home-link-docente",
                         style={
                             "background": "rgba(245, 158, 11, 0.12)",
                             "border": "1px solid rgba(245, 158, 11, 0.35)",
@@ -111,6 +112,7 @@ def home_layout():
                         },
                     ),
                 ],
+                id="home-hero",
                 style={
                     "textAlign": "center",
                     "padding": "80px 20px 50px 20px",
@@ -163,6 +165,7 @@ def home_layout():
                                 ),
                             ],
                             className="home-card",
+                            id="home-card-sys",
                             style={
                                 **STYLE_CARD,
                                 "padding": "36px 30px",
@@ -217,6 +220,7 @@ def home_layout():
                                 ),
                             ],
                             className="home-card",
+                            id="home-card-imaging",
                             style={
                                 **STYLE_CARD,
                                 "padding": "36px 30px",

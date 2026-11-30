@@ -14,7 +14,7 @@ from apps.home import home_layout
 from apps.imaging.hub import imaging_hub_layout, modalidad_wrapper
 
 # Módulos de aplicación
-from apps import app_sys, app_mri, app_ct, app_rx, app_docente
+from apps import app_sys, app_mri, app_ct, app_rx, app_docente, tour
 from apps.imaging import casos
 
 
@@ -98,14 +98,26 @@ app.index_string = f"""
 
 
 # =============================================================================
-# CONTENEDOR GLOBAL (ÚNICO dcc.Location + Store de Tema)
+# CONTENEDOR GLOBAL (Location + Stores de Tema y Tour + Contenedor de Páginas)
 # =============================================================================
 app.layout = html.Div(
     [
         dcc.Location(id="url", refresh=False),
         dcc.Store(id="theme-store", data="dark", storage_type="local"),
+        # Almacenamiento persistente y de sesión para Micro-Tours Guiados
+        dcc.Store(id="tour-preferences-store", storage_type="local"),
+        dcc.Store(id="tour-state-store", storage_type="session", data={"active": False, "step": 0, "tour_id": None, "target": ""}),
+        html.Div(id="tour-spotlight-dummy", style={"display": "none"}),
         html.Div(id="theme-dummy-output", style={"display": "none"}),
         html.Div(id="mathjax-dummy-output", style={"display": "none"}),
+
+        # Componentes del Sistema de Micro-Tours
+        tour.build_spotlight_backdrop(),
+        tour.build_welcome_modal(),
+        tour.build_tour_card(),
+        tour.build_tour_launcher_button(),
+
+        # Contenedor dinámico de página
         html.Div(id="page-content"),
     ],
     id="main-app-container",
@@ -259,6 +271,7 @@ app_ct.register_callbacks(app)
 app_rx.register_callbacks(app)
 casos.register_callbacks(app)
 app_docente.register_callbacks(app)
+tour.register_tour_callbacks(app)
 
 
 # =============================================================================

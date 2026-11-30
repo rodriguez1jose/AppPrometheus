@@ -2467,7 +2467,7 @@ def build_sidebar():
         )
         for icon, label, href in NAV_ITEMS
     ]
-    return html.Div(style=STYLE_SIDEBAR, children=[
+    return html.Div(id="sys-sidebar", style=STYLE_SIDEBAR, children=[
         html.Div(style={'marginBottom': '28px', 'paddingLeft': '4px'}, children=[
             html.Div(
                 html.I(className="fa-solid fa-infinity", style={'fontSize': '28px', 'color': '#38bdf8'}),
